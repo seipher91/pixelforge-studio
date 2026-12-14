@@ -195,22 +195,22 @@ sudo crontab -u www-data -e
    `https://example.com/webhooks/pixelforge`.
 3. Copy the key's signing secret (`whsec_...`).
 4. Put both in `.env`:
-   ```dotenv
-   PIXELFORGE_API_KEY=pf_...
-   PIXELFORGE_WEBHOOK_SECRET=whsec_...
-   ```
+    ```dotenv
+    PIXELFORGE_API_KEY=pf_...
+    PIXELFORGE_WEBHOOK_SECRET=whsec_...
+    ```
 5. Apply the change:
-   ```bash
-   php artisan optimize
-   sudo supervisorctl restart all
-   ```
+    ```bash
+    php artisan optimize
+    sudo supervisorctl restart all
+    ```
 6. Press "Send test event" in the dashboard. The delivery log should show a `204`
    response. A `500` means the secret isn't set; a `400` means it doesn't match the key.
 
 ## 9. Check it works
 
 - Log in as the demo user, generate an image with `[succeed]` in the prompt and
-  watch it move to *Succeeded* in History.
+  watch it move to _Succeeded_ in History.
 - Try `[fail]`, `[blocked]`, `[duplicate]` and `[slow]`; compare the delivery
   attempts in the Pixelforge dashboard with what the app shows.
 - Log in as the admin and open **Cost report**: every day should say it matches

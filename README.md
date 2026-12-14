@@ -36,13 +36,13 @@ Open http://localhost:8000 and log in with the seeded accounts.
 
 ### Environment variables
 
-| Variable | Purpose |
-|---|---|
-| `PIXELFORGE_BASE_URL` | `https://pixelforge.promptedit.dev/v1` |
-| `PIXELFORGE_API_KEY` | The API key for **this environment**. Use a different key locally and in production: each key has its own webhook URL, signing secret and usage report. |
-| `PIXELFORGE_WEBHOOK_SECRET` | The key's signing secret (`whsec_...`), from the Pixelforge Webhooks page. While it is empty the webhook endpoint refuses every request (an HMAC keyed with an empty secret can be forged by anyone); polling still finishes every generation. |
-| `PIXELFORGE_POLL_AFTER_SECONDS` | How long an in-flight generation can go without news before the scheduler polls it (default 120). Set it to a few seconds locally if you have no tunnel. |
-| `SEED_ADMIN_*`, `SEED_DEMO_*` | Emails and passwords for `php artisan db:seed`. Seeding refuses to run without passwords. |
+| Variable                        | Purpose                                                                                                                                                                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PIXELFORGE_BASE_URL`           | `https://pixelforge.promptedit.dev/v1`                                                                                                                                                                                                         |
+| `PIXELFORGE_API_KEY`            | The API key for **this environment**. Use a different key locally and in production: each key has its own webhook URL, signing secret and usage report.                                                                                        |
+| `PIXELFORGE_WEBHOOK_SECRET`     | The key's signing secret (`whsec_...`), from the Pixelforge Webhooks page. While it is empty the webhook endpoint refuses every request (an HMAC keyed with an empty secret can be forged by anyone); polling still finishes every generation. |
+| `PIXELFORGE_POLL_AFTER_SECONDS` | How long an in-flight generation can go without news before the scheduler polls it (default 120). Set it to a few seconds locally if you have no tunnel.                                                                                       |
+| `SEED_ADMIN_*`, `SEED_DEMO_*`   | Emails and passwords for `php artisan db:seed`. Seeding refuses to run without passwords.                                                                                                                                                      |
 
 Markup, retry limits, cache times and the top-up amount live in `config/pixelforge.php`.
 
@@ -89,14 +89,14 @@ funds) and the admin report against a faked `/v1/usage`.
 
 Put a keyword anywhere in the prompt (from the Pixelforge docs):
 
-| Keyword | What you should see |
-|---|---|
-| `[succeed]` | Succeeds; never fails at random. |
-| `[fail]` | Accepted, then **Failed**, charged nothing, hold released. |
-| `[blocked]` | **Not submitted** right away with the content-policy message; charged nothing. |
-| `[overloaded]` | Retried 5 times with growing delays, then **Not submitted**; charged nothing. |
-| `[slow]` | Takes 60 to 90 seconds; the history page keeps refreshing until it's done. |
-| `[duplicate]` | Every webhook is delivered twice; the charge appears once. |
+| Keyword        | What you should see                                                            |
+| -------------- | ------------------------------------------------------------------------------ |
+| `[succeed]`    | Succeeds; never fails at random.                                               |
+| `[fail]`       | Accepted, then **Failed**, charged nothing, hold released.                     |
+| `[blocked]`    | **Not submitted** right away with the content-policy message; charged nothing. |
+| `[overloaded]` | Retried 5 times with growing delays, then **Not submitted**; charged nothing.  |
+| `[slow]`       | Takes 60 to 90 seconds; the history page keeps refreshing until it's done.     |
+| `[duplicate]`  | Every webhook is delivered twice; the charge appears once.                     |
 
 Submit four or more at once to see **Waiting for a slot**: Pixelforge runs at most
 3 generations per account.
