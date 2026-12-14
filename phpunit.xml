@@ -32,5 +32,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="PIXELFORGE_BASE_URL" value="https://pixelforge.test/v1"/>
+        <env name="PIXELFORGE_API_KEY" value="pf_test_dummy"/>
+        <env name="PIXELFORGE_WEBHOOK_SECRET" value="whsec_test_dummy"/>
     </php>
 </phpunit>
