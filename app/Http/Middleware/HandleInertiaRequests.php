@@ -40,6 +40,8 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                // Picodollars as a string: a JS number can't hold every balance exactly.
+                'balancePico' => fn (): ?string => $request->user() ? (string) $request->user()->balancePico() : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
