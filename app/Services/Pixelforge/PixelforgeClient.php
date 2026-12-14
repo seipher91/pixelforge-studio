@@ -73,7 +73,10 @@ class PixelforgeClient
     /**
      * What Pixelforge billed this API key per UTC day (by completion date).
      *
-     * @return array<string, mixed>
+     * @return array{
+     *     data: list<array{date: string, generations: int, input_text_tokens: int, input_image_tokens: int, output_tokens: int, reasoning_tokens: int, cost_usd: string}>,
+     *     total: array<string, int|string>,
+     * }
      *
      * @throws ConnectionException|RequestException
      */
