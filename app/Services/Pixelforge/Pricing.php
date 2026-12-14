@@ -40,22 +40,6 @@ final readonly class Pricing
     }
 
     /**
-     * @return list<string>
-     */
-    public function qualities(): array
-    {
-        return array_keys($this->outputTokens);
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function sizes(): array
-    {
-        return array_keys(reset($this->outputTokens) ?: []);
-    }
-
-    /**
      * @return array<string, mixed>
      */
     public function toArray(): array

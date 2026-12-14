@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\GenerationStatus;
+use Carbon\CarbonInterface;
 use Database\Factories\GenerationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -114,7 +115,7 @@ class Generation extends Model
      * @param  Builder<self>  $query
      */
     #[Scope]
-    protected function completedBetween(Builder $query, Carbon $from, Carbon $to): void
+    protected function completedBetween(Builder $query, CarbonInterface $from, CarbonInterface $to): void
     {
         $query->where('status', GenerationStatus::Succeeded)
             ->whereBetween('completed_at', [$from, $to]);
