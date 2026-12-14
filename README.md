@@ -16,7 +16,7 @@ cost before submitting it, and pay exactly the Pixelforge cost plus 25%.
 - **Cost report** (admins): credits spent, Pixelforge cost and profit per UTC day
   and per user, checked day by day against `GET /v1/usage`.
 
-Stack: Laravel 13, PHP 8.3+, Inertia 3, Vue 3 + TypeScript (official Vue starter
+Stack: Laravel 13, PHP 8.4+, Inertia 3, Vue 3 + TypeScript (official Vue starter
 kit), PHPUnit, Larastan, Pint. Any database Laravel supports; SQLite locally,
 PostgreSQL or MySQL in production.
 

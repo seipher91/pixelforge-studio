@@ -144,6 +144,21 @@ class WebhookProcessingTest extends TestCase
         $this->assertNotNull(WebhookEvent::sole()->processed_at);
     }
 
+    public function test_an_event_about_something_other_than_a_generation_is_acknowledged(): void
+    {
+        $event = [
+            'id' => 'evt_test',
+            'object' => 'event',
+            'type' => 'ping',
+            'created_at' => '2026-11-04T14:03:29Z',
+            'data' => ['object' => ['id' => 'whk_123', 'object' => 'webhook_endpoint']],
+        ];
+
+        $this->postWebhook($event)->assertNoContent();
+
+        $this->assertNotNull(WebhookEvent::sole()->processed_at);
+    }
+
     public function test_a_redelivered_event_that_was_never_processed_gets_processed(): void
     {
         $generation = $this->heldGeneration($this->userWithBalance());

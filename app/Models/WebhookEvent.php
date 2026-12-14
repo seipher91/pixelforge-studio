@@ -36,7 +36,8 @@ class WebhookEvent extends Model
     }
 
     /**
-     * The generation object as it was when the event happened.
+     * The generation object as it was when the event happened, or null for
+     * events about anything else (e.g. a dashboard test "ping").
      *
      * @return array<string, mixed>|null
      */
@@ -44,6 +45,6 @@ class WebhookEvent extends Model
     {
         $object = $this->payload['data']['object'] ?? null;
 
-        return is_array($object) ? $object : null;
+        return is_array($object) && ($object['object'] ?? null) === 'generation' ? $object : null;
     }
 }

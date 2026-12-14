@@ -10,7 +10,7 @@ PHP version if you install a different one.
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y software-properties-common curl git unzip nginx supervisor
-sudo add-apt-repository -y ppa:ondrej/php      # PHP 8.4; Ubuntu's own 8.3 also works
+sudo add-apt-repository -y ppa:ondrej/php      # PHP 8.4 (the dependencies need 8.4.1 or later)
 sudo apt install -y php8.4-fpm php8.4-cli php8.4-pgsql php8.4-mysql php8.4-sqlite3 \
     php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip php8.4-bcmath php8.4-intl
 curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
