@@ -153,6 +153,10 @@ server {
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
         fastcgi_hide_header X-Powered-By;
+        # Inertia + Vite preload Link headers exceed the 4k default:
+        # without these, /login answers 502 "upstream sent too big header".
+        fastcgi_buffer_size 32k;
+        fastcgi_buffers 16 16k;
     }
 
     location ~ /\.(?!well-known).* {
