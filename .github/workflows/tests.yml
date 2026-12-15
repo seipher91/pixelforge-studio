@@ -36,3 +36,6 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+        env:
+          # Vitest loads vite.config.ts in serve mode; laravel-vite-plugin refuses that when CI=true.
+          LARAVEL_BYPASS_ENV_CHECK: 1
