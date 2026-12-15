@@ -16,6 +16,10 @@ cost before submitting it, and pay exactly the Pixelforge cost plus 25%.
 - **Cost report** (admins): credits spent, Pixelforge cost and profit per UTC day
   and per user, checked day by day against `GET /v1/usage`.
 
+**Live demo: <https://pixelforge.vittoriobarile.com>.** Register an account, press
+"Buy credits" (fake, adds $5) and generate. The admin cost report needs an admin
+account; its credentials are in the application form.
+
 Stack: Laravel 13, PHP 8.4+, Inertia 3, Vue 3 + TypeScript (official Vue starter
 kit), PHPUnit, Larastan, Pint. Any database Laravel supports; SQLite locally,
 PostgreSQL or MySQL in production.
@@ -198,3 +202,11 @@ by Pixelforge.
 
 See [docs/deploy-vps.md](docs/deploy-vps.md) for an Ubuntu VPS with Nginx, PHP-FPM,
 PostgreSQL or MySQL, Supervisor and cron.
+
+The live demo runs on such a VPS (PostgreSQL, a systemd queue worker, cron for the
+scheduler) and is released with [`scripts/deploy-vps.sh`](scripts/deploy-vps.sh):
+it refuses commits whose CI isn't green, builds locally, backs up the database,
+uploads a new release directory, migrates, switches the `current` symlink
+atomically and checks `/up`. `--rollback` switches back to the previous release.
+Its production key has its own webhook URL and signing secret, and both the test
+ping and real `generation.*` webhooks are answered with 204.
