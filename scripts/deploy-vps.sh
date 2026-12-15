@@ -149,7 +149,7 @@ REMOTE
 
 step "Uploading releases/$ID"
 ssh "$HOST" "sudo -n install -d -o $APP_USER -g www-data -m 750 '$BASE/releases/$ID'"
-tar -C "$BUILD" -czf - --exclude=./vendor --exclude=./node_modules --exclude=./.env --exclude=./storage --exclude=./public/hot \\
+tar -C "$BUILD" -czf - --exclude=./vendor --exclude=./node_modules --exclude=./.env --exclude=./storage --exclude=./public/hot \
   --exclude='./bootstrap/cache/*.php' . \
   | ssh "$HOST" "sudo -n tar -xzf - -C '$BASE/releases/$ID' --no-same-owner"
 
