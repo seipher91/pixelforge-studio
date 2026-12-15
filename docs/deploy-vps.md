@@ -5,6 +5,39 @@ for the queue worker and cron for the scheduler, HTTPS from Let's Encrypt.
 Written for Ubuntu 24.04; replace `example.com` with your domain and adjust the
 PHP version if you install a different one.
 
+## This demo: pixelforge.vittoriobarile.com
+
+The live demo runs on a VPS shared with other sites, so it differs from the
+generic steps below in a few places:
+
+- **Own system user** `pixelforge` (no shell) with its own PHP-FPM pool
+  (`/etc/php/8.4/fpm/pool.d/pixelforge.conf`, socket `/run/php/pixelforge.sock`),
+  its own PostgreSQL role and database, and its own nginx file
+  (`/etc/nginx/sites-available/zz-pixelforge`). Run `nginx -t` and `php-fpm8.4 -t`
+  before every reload: a broken file stops the other sites too.
+- **HTTPS** with `certbot certonly --webroot -w /var/www/letsencrypt`, not
+  `certbot --nginx`, which could rewrite the other sites' files.
+- **Queue worker** as the systemd unit `pixelforge-queue` (instead of Supervisor),
+  **scheduler** in `/etc/cron.d/pixelforge-scheduler`, both as `pixelforge`.
+- **Release directories**: `/var/www/pixelforge/releases/<stamp>-<sha>`,
+  `shared/.env` and `shared/storage` linked into each one, and `current` switched
+  atomically. The server has no Node: assets are built locally.
+
+Deploys run from a developer machine with `scripts/deploy-vps.sh`:
+
+```bash
+scripts/deploy-vps.sh --env          # upload .env.production (gitignored) as shared/.env
+scripts/deploy-vps.sh --seed         # first deploy: origin/main, then db:seed
+scripts/deploy-vps.sh [commit]       # later deploys (default: origin/main)
+scripts/deploy-vps.sh --rollback     # back to the previous release
+scripts/deploy-vps.sh --list
+```
+
+The script refuses a commit without a green push run of the `tests` workflow,
+takes a lock on the server, dumps the database to `~/backups/pixelforge/`, runs
+`composer install --no-dev`, `migrate --force` and `optimize` in the new release,
+then switches `current`, reloads PHP-FPM, restarts the worker and checks `/up`.
+
 ## 1. Packages
 
 ```bash
