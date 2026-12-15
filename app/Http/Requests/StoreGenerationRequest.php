@@ -45,6 +45,21 @@ class StoreGenerationRequest extends FormRequest
         ];
     }
 
+    public function prompt(): string
+    {
+        return $this->validated('prompt');
+    }
+
+    public function size(): ImageSize
+    {
+        return ImageSize::from($this->validated('size'));
+    }
+
+    public function quality(): ImageQuality
+    {
+        return ImageQuality::from($this->validated('quality'));
+    }
+
     /**
      * @return list<string>
      */

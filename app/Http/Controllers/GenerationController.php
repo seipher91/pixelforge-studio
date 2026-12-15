@@ -41,9 +41,9 @@ class GenerationController extends Controller
     {
         $startGeneration->handle(
             $request->user(),
-            prompt: $request->string('prompt')->toString(),
-            size: ImageSize::from($request->string('size')->toString()),
-            quality: ImageQuality::from($request->string('quality')->toString()),
+            prompt: $request->prompt(),
+            size: $request->size(),
+            quality: $request->quality(),
             referenceImages: $request->referenceImages(),
         );
 

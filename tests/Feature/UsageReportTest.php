@@ -128,6 +128,13 @@ class UsageReportTest extends TestCase
             ->assertSessionHasErrors('end_date');
     }
 
+    public function test_a_start_date_after_the_end_date_is_rejected(): void
+    {
+        $this->actingAs($this->admin)
+            ->get(route('admin.report', ['start_date' => now('UTC')->addDays(10)->toDateString()]))
+            ->assertSessionHasErrors('start_date');
+    }
+
     public function test_the_report_still_renders_when_pixelforge_is_down(): void
     {
         Http::fake(['pixelforge.test/v1/usage*' => Http::response([], 503)]);

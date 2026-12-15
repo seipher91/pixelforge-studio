@@ -21,6 +21,13 @@ class SubmitGeneration implements ShouldQueue
 {
     use Queueable;
 
+    // Unexpected exceptions (not 429/503/timeouts, which release() handles) back off and
+    // give up after a few tries instead of re-POSTing in a tight loop until retryUntil().
+    public int $maxExceptions = 3;
+
+    /** @var list<int> */
+    public array $backoff = [10, 30, 60];
+
     public function __construct(public Generation $generation) {}
 
     /**

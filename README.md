@@ -193,7 +193,8 @@ by Pixelforge.
 
 - Copy finished images to S3 (or similar) before Pixelforge's 24-hour links expire.
 - Push status changes with Laravel Reverb instead of polling the history page.
-- Per-user rate limits, and a cap on how many generations one user can queue.
+- A cap on how many generations one user can have in flight (today submits are only
+  throttled to 10 a minute and top-ups to 5 an hour per user).
 - Recover generations stuck in `pending_submit` if a queue worker dies mid-job.
 - A ledger page for users, and real payments behind "Buy credits".
 - Alerting when the report finds a day that doesn't match Pixelforge.

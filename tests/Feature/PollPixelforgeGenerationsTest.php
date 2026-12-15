@@ -63,4 +63,21 @@ class PollPixelforgeGenerationsTest extends TestCase
         $this->assertSame(GenerationStatus::Queued, $broken->refresh()->status);
         $this->assertSame(GenerationStatus::Processing, $healthy->refresh()->status);
     }
+
+    public function test_an_unexpected_payload_does_not_stop_the_others(): void
+    {
+        $user = $this->userWithBalance('5.00');
+        $broken = $this->heldGeneration($user, attributes: ['updated_at' => now()->subMinutes(5)]);
+        $healthy = $this->heldGeneration($user, attributes: ['updated_at' => now()->subMinutes(4)]);
+
+        Http::fake([
+            "pixelforge.test/v1/generations/{$broken->pixelforge_id}" => Http::response($this->remoteFor($broken, 'canceled')),
+            "pixelforge.test/v1/generations/{$healthy->pixelforge_id}" => Http::response($this->remoteFor($healthy, 'succeeded')),
+        ]);
+
+        $this->artisan('pixelforge:poll')->assertSuccessful();
+
+        $this->assertSame(GenerationStatus::Queued, $broken->refresh()->status);
+        $this->assertSame(GenerationStatus::Succeeded, $healthy->refresh()->status);
+    }
 }

@@ -40,6 +40,12 @@ class UsageReportRequest extends FormRequest
                     return;
                 }
 
+                if ($this->startDate()->gt($this->endDate())) {
+                    $validator->errors()->add('start_date', __('The start date must be on or before the end date.'));
+
+                    return;
+                }
+
                 if ($this->startDate()->diffInDays($this->endDate()) + 1 > self::MAX_DAYS) {
                     $validator->errors()->add('end_date', __('The report can cover at most :days days.', ['days' => self::MAX_DAYS]));
                 }
